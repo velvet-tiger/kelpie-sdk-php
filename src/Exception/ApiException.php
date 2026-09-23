@@ -7,7 +7,7 @@ namespace Kelpie\Sdk\Exception;
 /**
  * A failed Kelpie API response.
  *
- * Matches the { "error": { "code", "message", "details?" } } shape from api.md.
+ * Matches the { "error": { "code", "message", "details?" } } shape.
  */
 final class ApiException extends \RuntimeException
 {
