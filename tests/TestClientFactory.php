@@ -73,7 +73,11 @@ final class TestClientFactory
     /**
      * @return array<string, mixed>
      */
-    public static function companyWire(string $id = 'com_01TEST', string $name = 'Acme'): array
+    public static function companyWire(
+        string $id = 'com_01TEST',
+        string $name = 'Acme',
+        ?string $sizeBand = null,
+    ): array
     {
         return [
             'id' => $id,
@@ -82,7 +86,7 @@ final class TestClientFactory
             'industry' => null,
             'description' => '',
             'stage' => 'startup',
-            'size_band' => '1-10',
+            'size_band' => $sizeBand,
             'hq' => null,
             'website' => null,
             'account_type' => 'prospect',

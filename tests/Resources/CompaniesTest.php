@@ -18,7 +18,7 @@ final class CompaniesTest extends TestCase
                 'data' => [TestClientFactory::companyWire()],
                 'next_cursor' => null,
             ]),
-            TestClientFactory::jsonResponse(TestClientFactory::companyWire()),
+            TestClientFactory::jsonResponse(TestClientFactory::companyWire(sizeBand: '51-200')),
             TestClientFactory::jsonResponse(TestClientFactory::companyWire()),
             TestClientFactory::jsonResponse(TestClientFactory::companyWire(name: 'Acme Inc')),
             new \GuzzleHttp\Psr7\Response(204),
@@ -28,9 +28,11 @@ final class CompaniesTest extends TestCase
         self::assertSame('com_01TEST', $page->data[0]->id);
         self::assertSame('startup', $page->data[0]->stage);
         self::assertFalse($page->data[0]->isOwn);
+        self::assertNull($page->data[0]->sizeBand);
 
         $got = $client->companies()->get('com_01TEST');
         self::assertSame('Acme', $got->name);
+        self::assertSame('51-200', $got->sizeBand);
 
         $created = $client->companies()->create(['name' => 'Acme', 'domain' => 'acme.test']);
         self::assertSame('com_01TEST', $created->id);

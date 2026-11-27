@@ -20,7 +20,8 @@ final readonly class Company
         public ?string $industry,
         public string $description,
         public string $stage,
-        public string $sizeBand,
+        /** Null until somebody gives a band. */
+        public ?string $sizeBand,
         public ?string $hq,
         public ?string $website,
         public string $accountType,
@@ -46,7 +47,7 @@ final readonly class Company
             industry: ModelHelpers::nullableString($data, 'industry'),
             description: ModelHelpers::string($data, 'description'),
             stage: ModelHelpers::string($data, 'stage'),
-            sizeBand: ModelHelpers::string($data, 'size_band'),
+            sizeBand: ModelHelpers::nullableString($data, 'size_band'),
             hq: ModelHelpers::nullableString($data, 'hq'),
             website: ModelHelpers::nullableString($data, 'website'),
             accountType: ModelHelpers::string($data, 'account_type'),
