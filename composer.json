@@ -2,7 +2,6 @@
     "name": "kelpie/sdk-php",
     "description": "PHP SDK for the Kelpie CRM public /v1 API",
     "type": "library",
-    "version": "0.1.0",
     "license": "AGPL-3.0-only",
     "keywords": ["kelpie", "crm", "api", "sdk"],
     "homepage": "https://github.com/velvet-tiger/kelpie-sdk-php",

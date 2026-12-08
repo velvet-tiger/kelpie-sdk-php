@@ -46,4 +46,27 @@ final class People extends AbstractResource
             static fn (mixed $v): bool => $v !== null,
         ));
     }
+
+    /**
+     * The person whose email matches exactly, ignoring case, or null.
+     *
+     * The API has no email filter, so this searches with `?q=` and then
+     * keeps only an exact match. `q` also matches names and summaries, and
+     * email is unique per workspace, so at most one record can match.
+     */
+    public function findByEmail(string $email): ?Person
+    {
+        $needle = mb_strtolower(trim($email));
+        if ($needle === '') {
+            return null;
+        }
+
+        foreach ($this->paginate(['q' => $needle, 'limit' => 100]) as $person) {
+            if ($person->email !== null && mb_strtolower($person->email) === $needle) {
+                return $person;
+            }
+        }
+
+        return null;
+    }
 }

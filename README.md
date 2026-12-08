@@ -21,7 +21,7 @@ Until the package is on Packagist, require it from GitHub:
     }
   ],
   "require": {
-    "kelpie/sdk-php": "dev-main"
+    "kelpie/sdk-php": "^0.2"
   }
 }
 ```
@@ -78,6 +78,12 @@ $page = $client->people()->listFiltered(q: 'alex', companyIds: ['com_01…'], li
 $person = $client->people()->get($person->id);
 $client->people()->update($person->id, ['summary' => 'Champion at Acme']);
 $client->people()->delete($person->id);
+```
+
+Find a person by exact email, ignoring case. The API has no email filter, so the SDK searches with `q` and keeps only an exact match:
+
+```php
+$person = $client->people()->findByEmail('alex@acme.test'); // ?Person
 ```
 
 ### Positions

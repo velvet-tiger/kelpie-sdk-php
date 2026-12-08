@@ -95,4 +95,46 @@ final class PeopleTest extends TestCase
 
         self::assertSame(['One', 'Two'], $names);
     }
+
+    public function testFindByEmailReturnsExactCaseInsensitiveMatch(): void
+    {
+        $history = [];
+        $other = TestClientFactory::personWire('per_OTHER', 'Alexandra');
+        $other['email'] = 'alex@example.com.au';
+        $match = TestClientFactory::personWire('per_MATCH');
+        $match['email'] = 'Alex@Example.com';
+
+        $client = TestClientFactory::make([
+            TestClientFactory::jsonResponse(['data' => [$other], 'next_cursor' => 'cur_2']),
+            TestClientFactory::jsonResponse(['data' => [$match], 'next_cursor' => null]),
+        ], $history);
+
+        $person = $client->people()->findByEmail(' ALEX@example.com ');
+
+        self::assertNotNull($person);
+        self::assertSame('per_MATCH', $person->id);
+        self::assertCount(2, $history);
+        self::assertStringContainsString('q=alex%40example.com', $history[0]['request']->getUri()->getQuery());
+    }
+
+    public function testFindByEmailReturnsNullWithoutExactMatch(): void
+    {
+        $partial = TestClientFactory::personWire();
+        $partial['email'] = 'alex@example.com.au';
+
+        $client = TestClientFactory::make([
+            TestClientFactory::jsonResponse(['data' => [$partial], 'next_cursor' => null]),
+        ]);
+
+        self::assertNull($client->people()->findByEmail('alex@example.com'));
+    }
+
+    public function testFindByEmailSkipsRequestForBlankEmail(): void
+    {
+        $history = [];
+        $client = TestClientFactory::make([], $history);
+
+        self::assertNull($client->people()->findByEmail('  '));
+        self::assertCount(0, $history);
+    }
 }
