@@ -42,7 +42,7 @@ Or from a local path checkout:
 }
 ```
 
-Requires PHP 8.2+ and Guzzle 7.8+.
+Requires PHP 8.2+ and Guzzle 7.19.1+.
 
 ## Configure
 
